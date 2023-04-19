@@ -7,7 +7,7 @@ I currently "only" have a "normal" way of installing this, and do not use Docker
 ### Installing dependencies and cloning the repository
 
 ```sh
-sudo apt install php php-curl nginx nginx-common git
+apt install php php-curl nginx nginx-common git
 git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
 systemctl enable --now nginx php-fpm
 ```
