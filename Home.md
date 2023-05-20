@@ -1,4 +1,4 @@
-Welcome to the pinternet wiki!
+Welcome to the Binternet wiki!
 
 This wiki features things such as:
 
