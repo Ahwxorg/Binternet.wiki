@@ -1,10 +1,10 @@
 # Ways to install
 
-I currently "only" have a "normal" way of installing this, and do not use Docker for anything. I also do not plan on officially supporting Docker, but if a lot of people want a Docker image, I might consider creating one.
+> Docker/NGINX+PHP
 
-## Example for any Debian based GNU/Linux distribution:
+### Example for any Debian based GNU/Linux distribution:
 
-### Installing dependencies and cloning the repository
+#### Installing dependencies and cloning the repository
 
 ```sh
 apt install php php-fpm php-curl nginx nginx-common git
@@ -12,7 +12,7 @@ git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
 systemctl enable --now nginx php-fpm
 ```
 
-### Create a reverse proxy rule:
+#### Create a reverse proxy rule:
 
 ```sh
 server {
@@ -29,7 +29,7 @@ server {
 }
 ```
 
-## Example for Gentoo GNU/Linux.
+### Example for Gentoo GNU/Linux.
 
 ```sh
 echo "dev-lang/php curl fpm sockets threads" >> /etc/portage/package.use/php
@@ -41,7 +41,7 @@ rc-update add php-fpm
 git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
 ```
 
-### Create a reverse proxy rule:
+#### Create a reverse proxy rule:
 
 ```sh
 server {
@@ -60,4 +60,19 @@ server {
 }
 ```
 
+### Docker
+
+Make a file called `docker-compose.yaml`, or add this as a stack in Portainer. You do not need to clone the repository.
+
+You can, after this, create a reverse proxy rule in your proxy of choice.
+
+```
+version: '3.3'
+services:
+  pinternet:
+    ports:
+      - '8009:8009'
+    container_name: pinternet
+    image: 'pinternet:latest'
+```
 
