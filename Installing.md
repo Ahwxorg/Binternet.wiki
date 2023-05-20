@@ -8,7 +8,7 @@
 
 ```sh
 apt install php php-fpm php-curl nginx nginx-common git
-git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
+git clone https://github.com/Ahwxorg/Binternet /var/www/html/binternet
 systemctl enable --now nginx php-fpm
 ```
 
@@ -17,9 +17,9 @@ systemctl enable --now nginx php-fpm
 ```sh
 server {
         listen 80;
-        server_name pinternet.ahwx.org;             # replace this for your domain/subdomain
+        server_name binternet.ahwx.org;             # replace this for your domain/subdomain
 
-        root /var/www/html/pinternet;
+        root /var/www/html/binternet;
         index index.php;
 
         location ~ \.php$ {
@@ -38,7 +38,7 @@ echo "app-misc/mime-types nginx" >> /etc/portage/package.use/nginx
 emerge -v dev-lang/php www-servers/nginx
 rc-update add nginx
 rc-update add php-fpm
-git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
+git clone https://github.com/Ahwxorg/Binternet /var/www/html/binternet
 ```
 
 #### Create a reverse proxy rule:
@@ -46,9 +46,9 @@ git clone https://github.com/Ahwxorg/pinternet /var/www/html/pinternet
 ```sh
 server {
 
-        server_name pinternet.ahwx.org;             # replace this for your domain/subdomain
+        server_name binternet.ahwx.org;             # replace this for your domain/subdomain
 
-        root /var/www/html/pinternet;
+        root /var/www/html/binternet;
         index index.php;
 
         location ~ \.php$ {
@@ -69,10 +69,10 @@ You can, after this, create a reverse proxy rule in your proxy of choice.
 ```
 version: '3.3'
 services:
-  pinternet:
+  binternet:
     ports:
       - '8009:8009'
-    container_name: pinternet
-    image: 'pinternet:latest'
+    container_name: binternet
+    image: 'ahwx/binternet:latest'
 ```
 
