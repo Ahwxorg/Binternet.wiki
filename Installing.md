@@ -73,6 +73,6 @@ services:
     ports:
       - '8009:8009'
     container_name: binternet
-    image: 'ahwx/binternet:latest'
+    image: 'ghcr.io/ahwxorg/binternet:latest'
 ```
 
