@@ -71,7 +71,7 @@ version: '3.3'
 services:
   binternet:
     ports:
-      - '8009:8009'
+      - '8080:8080'
     container_name: binternet
     image: 'ghcr.io/ahwxorg/binternet:latest'
 ```
